@@ -51,3 +51,6 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+sed -i 's/opp-supported-hw = <0x1>/opp-supported-hw = <0xf>/g' \
+  target/linux/qualcommax/patches-6.18/0122-arm64-dts-qcom-cpu-frequency-resources.patch
